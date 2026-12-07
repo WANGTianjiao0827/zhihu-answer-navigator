@@ -207,12 +207,10 @@ const markCanvas = Object.assign(document.createElement("canvas"), {
 	width: 640,
 	height: 280,
 });
-const markContext = markCanvas.getContext("2d");
-markContext.font = '700 165px "PingFang SC", sans-serif';
-markContext.textAlign = "center";
-markContext.textBaseline = "middle";
-markContext.fillStyle = "#fff";
-markContext.fillText("知乎", 320, 140);
+const markImage = new Image();
+markImage.src = new URL("./assets/zhihu-mark.png", import.meta.url).href;
+await markImage.decode();
+markCanvas.getContext("2d").drawImage(markImage, 0, 0);
 const markTexture = new T.CanvasTexture(markCanvas);
 markTexture.colorSpace = T.SRGBColorSpace;
 const mark = mesh(

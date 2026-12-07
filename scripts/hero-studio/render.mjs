@@ -14,6 +14,7 @@ const types = {
 	".html": "text/html; charset=utf-8",
 	".js": "text/javascript",
 	".mjs": "text/javascript",
+	".png": "image/png",
 };
 const layouts = [
 	{ name: "desktop", width: 1440, height: 900, mobile: false },
@@ -31,6 +32,7 @@ const server = createServer(async (req, res) => {
 	const allowed =
 		path === "index.html" ||
 		path === "scene.js" ||
+		path === "assets/zhihu-mark.png" ||
 		path.startsWith("node_modules/");
 	const type = types[extname(path)];
 	if (!allowed || !type || path.split("/").includes("..")) {

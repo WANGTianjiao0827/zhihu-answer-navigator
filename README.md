@@ -75,6 +75,8 @@ The restarted backend runs in a systemd scope of its own; otherwise systemd woul
 
 ## Website
 
+For the archived homepage redesign, see the [website design handoff and reproduction guide](docs/website-handoff/README.md).
+
 The website (shanzhu.chiran.top) lives in `site/`, with the 在线体验 demo in `site/demo/` (`snapshot.json` is a saved analysis of the demo question; its follow-ups call the backend on the same domain). It needs no release: within five minutes of a commit to `site/` on `main`, the updater writes the files into the web root, removes files that a commit deleted, and adds `?v=<commit>` to local script, style and data links so browsers fetch the new copy. It never touches `download/` or `backend/` there. To preview locally, run `python3 -m http.server -d site`; follow-ups need the hosted backend.
 
 On the server, the log is `/www/wwwlogs/shanzhu-update.log`. `systemctl start shanzhu-update` checks now, and `node /opt/shanzhu-update/update.mjs --force` redoes the pages and the latest release.
